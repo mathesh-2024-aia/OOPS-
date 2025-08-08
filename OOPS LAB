@@ -1,0 +1,64 @@
+import java.util.Scanner;
+
+// Define the Student class
+public class Student {
+
+    // Member variables
+    String name;
+    int age;
+    String gender;
+    int rollNumber;
+    char grade;
+    String department;
+    int year;
+
+    // Method to get details from user
+    void getDetailsFromUser() {
+        Scanner sc = new Scanner(System.in);
+
+        System.out.print("Enter Name: ");
+        name = sc.nextLine();
+
+        System.out.print("Enter Age: ");
+        age = sc.nextInt();
+        sc.nextLine(); // Consume newline
+
+        System.out.print("Enter Gender: ");
+        gender = sc.nextLine();
+
+        System.out.print("Enter Roll Number: ");
+        rollNumber = sc.nextInt();
+        sc.nextLine();
+
+        System.out.print("Enter Grade (A/B/C): ");
+        grade = sc.next().charAt(0);
+        sc.nextLine();
+
+        System.out.print("Enter Department: ");
+        department = sc.nextLine();
+
+        System.out.print("Enter Year of Study: ");
+        year = sc.nextInt();
+
+        sc.close();
+    }
+
+    // Method to display student details
+    void displayDetails() {
+        System.out.println("\n----- Student Details -----");
+        System.out.println("Name        : " + name);
+        System.out.println("Age         : " + age);
+        System.out.println("Gender      : " + gender);
+        System.out.println("Roll Number : " + rollNumber);
+        System.out.println("Grade       : " + grade);
+        System.out.println("Department  : " + department);
+        System.out.println("Year        : " + year);
+    }
+
+    // Main method
+    public static void main(String[] args) {
+        Student student1 = new Student();
+        student1.getDetailsFromUser();  // Input
+        student1.displayDetails();      // Output
+    }
+}
